@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE LAST CLUE | Blackwood Manor</title>
+  <link rel="stylesheet" href="style.css">
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <div id="game">
+    <div id="hud">
+      <div class="game-logo">THE LAST <span>CLUE</span></div>
+      <div class="case-number">CASE FILE Nº 001</div>
+      <button id="notebook-button">✦ NOTEBOOK <span id="clue-count">0</span></button>
+    </div>
+
+    <div id="crosshair">+</div>
+
+    <div id="interaction-prompt">
+      PRESS <b>E</b> TO INVESTIGATE
+    </div>
+
+    <div id="objective">
+      <span>YOUR OBJECTIVE</span>
+      <p>Explore the study and uncover the hidden clues.</p>
+    </div>
+
+    <div id="message-panel" class="panel hidden">
+      <button class="close-button" id="close-message">×</button>
+      <div class="eyebrow">INVESTIGATION</div>
+      <h2 id="message-title">A discovery</h2>
+      <p id="message-text"></p>
+      <div id="message-extra"></div>
+      <button class="gold-button" id="message-action">CONTINUE</button>
+    </div>
+
+    <div id="notebook-panel" class="panel hidden">
+      <button class="close-button" id="close-notebook">×</button>
+      <div class="eyebrow">DETECTIVE'S JOURNAL</div>
+      <h2>Collected Evidence</h2>
+      <p class="panel-subtitle">Every detail matters. Connect the evidence.</p>
+      <div id="clue-list">
+        <p class="empty-note">No clues collected yet.</p>
+      </div>
+    </div>
+
+    <div id="start-screen" class="screen">
+      <div class="start-content">
+        <div class="eyebrow">AN INTERACTIVE MYSTERY EXPERIENCE</div>
+        <h1>THE LAST<br><span>CLUE</span></h1>
+        <div class="gold-line"></div>
+        <p class="subtitle">THE MYSTERY OF BLACKWOOD MANOR</p>
+        <p class="story">
+          An abandoned mansion. A missing manuscript.
+          A secret that was never meant to be discovered.
+        </p>
+        <button id="start-button" class="gold-button">ENTER THE MANSION ↗</button>
+        <div class="controls-info">WASD TO MOVE &nbsp; • &nbsp; MOUSE TO LOOK &nbsp; • &nbsp; E TO INVESTIGATE</div>
+      </div>
+    </div>
+
+    <div id="pause-screen" class="screen hidden">
+      <div class="start-content">
+        <div class="eyebrow">BLACKWOOD MANOR</div>
+        <h2>INVESTIGATION<br><span>PAUSED</span></h2>
+        <button id="resume-button" class="gold-button">RESUME GAME</button>
+        <p class="controls-info">Press ESC to return to the game.</p>
+      </div>
+    </div>
+
+    <div id="ending-screen" class="screen hidden">
+      <div class="start-content">
+        <div class="eyebrow">CASE FILE Nº 001</div>
+        <h1>THE TRUTH<br><span>REVEALED</span></h1>
+        <div class="gold-line"></div>
+        <p class="story">
+          The missing manuscript has been found.
+          But the final note suggests that Blackwood Manor
+          still holds secrets waiting to be discovered.
+        </p>
+        <p class="eyebrow">✦ CASE SOLVED ✦</p>
+        <button id="restart-button" class="gold-button">PLAY AGAIN</button>
+      </div>
+    </div>
+
+    <div id="toast"></div>
+  </div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
